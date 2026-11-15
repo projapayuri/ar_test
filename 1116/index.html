@@ -30,10 +30,15 @@
             <option value="robot.glb">ロボット</option>
             <option value="wolf.glb">狼</option>
         </select>
+        <select id="skyChoice">
+            <option value="day">昼</option>
+            <option value="evening">夕方</option>
+            <option value="night">夜</option>
+        </select>
     </div>
 
     <a-scene>
-        <a-sky color="lightblue"></a-sky>
+        <a-sky id="sky" color="lightblue"></a-sky>
         <a-plane rotation="-90 0 0" width="30" height="30" color="darkseagreen"></a-plane>
 
         <a-entity id="avatar" gltf-model="robot.glb" position="0 0 -3" scale="0.3 0.3 0.3" avatar="
@@ -42,7 +47,6 @@
             walk: Robot_Walking;
             idle: Robot_Wave;
             cameraFollow:false;
-            moveSpeed: 2;
             ">
         </a-entity>
 
@@ -75,6 +79,25 @@
             }
         }
         avatarChoice.addEventListener("change", changeAvatar);
+
+        const sky = document.getElementById("sky");
+        const skyChoice = document.getElementById("skyChoice");
+
+        // 選んだ時間帯に合わせて、空の色を変える。
+        function changeSky() {
+            if (skyChoice.value === "day") {
+                sky.setAttribute("color", "lightblue");
+            }
+
+            if (skyChoice.value === "evening") {
+                sky.setAttribute("color", "coral");
+            }
+
+            if (skyChoice.value === "night") {
+                sky.setAttribute("color", "midnightblue");
+            }
+        }
+        skyChoice.addEventListener("change", changeSky);
     </script>
 </body>
 
