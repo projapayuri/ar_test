@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lunch Counter - コーヒー作り</title>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.4.0/vr-kit.js"></script>
+    <style>
+        #startButton {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 10;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            z-index: 10;
+
+        }
+    </style>
+</head>
+
+<body>
+    <button id="startButton">スタート</button>
+
+    <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+
+        <a-entity avatar="view:first; avatarDirection: 180; walk: Robot_Walking; idle: Robot_Idle;
+            cameraFollow: false; cameraOffset: 0 3.6 5; moveSpeed: 1" id="robot" gltf-model="robot.glb"
+            position="-1.5 0.2 0.15" scale="0.3 0.3 0.3">
+        </a-entity>
+
+        <a-plane rotation="-90 0 0" width="12" height="5" color="#d8c5ac"></a-plane>
+
+        <a-entity gltf-model="lunchCounter.glb" rotation="0 180 0" position="0 0.9 0" scale="5 5 5"></a-entity>
+
+
+        <a-entity id="cup" gltf-model="mug.glb" position="-2.5 1.1 1.5" scale="0.015 0.015 0.015"></a-entity>
+
+        <a-entity id="coffeeMachine" class="clickable" gltf-model="coffeeMachine.glb" position="0.65 1.25 1.5"
+            scale="0.55 0.55 0.55"></a-entity>
+
+        <a-entity id="coffee" gltf-model="coffee.glb" position="1.65 0.98 1.7" scale="1.5 1.5 1.5"
+            visible="false"></a-entity>
+    </a-scene>
+
+    <footer>
+        <a href="https://github.com/projapayuri/ar_test/blob/main/README.md?plain=1">使用素材</a>
+    </footer>
+
+    <script>
+
+        const cupSound = new Audio("cupSound.mp3");
+        const makeCoffeeSound = new Audio("makeCoffeeSound.mp3");
+        const thankYouSound = new Audio("thankYou.mp3");
+
+
+        const bgm = new Audio("bgm.mp3");
+        bgm.loop = true;
+        bgm.volume = 0.1;
+
+        function startGame() {
+            bgm.play();
+            robot.setAttribute("avatar", "enabled", true);
+        }
+
+        startButton.addEventListener("click", startGame);
+
+        let haveCup = false;
+        function checkItems() {
+            if ((haveCup === false) && isNear(robot, cup, 1.65)) {
+                cup.setAttribute("visible", false);
+                haveCup = true;
+                cupSound.play();
+            }
+        }
+        setInterval(checkItems, 100);
+
+        function makeCoffee() {
+            if (haveCup && isNear(robot, coffeeMachine, 1.8)) {
+                haveCup = false;
+                makeCoffeeSound.play();
+                coffee.setAttribute("visible", true);
+                coffee.classList.add("clickable");
+            }
+        }
+
+        coffeeMachine.addEventListener("click", makeCoffee);
+
+        function takeCoffee() {
+            coffee.setAttribute("visible", false);
+            thankYouSound.play();
+            cup.setAttribute("visible", true);
+        }
+
+        coffee.addEventListener("click", takeCoffee);
+
+    </script>
+</body>
+
+</html>
