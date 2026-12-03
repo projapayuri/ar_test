@@ -85,7 +85,7 @@
             if (haveCup && isNear(robot, coffeeMachine, 1.8)) {
                 haveCup = false;
                 makeCoffeeSound.play();
-                coffee.setAttribute("visible", true);
+                setTimeout(()=> coffee.setAttribute("visible", true), 1000);
                 coffee.classList.add("clickable");
             }
         }
