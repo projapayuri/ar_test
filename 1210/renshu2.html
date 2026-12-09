@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.5.0/vr-kit.js"></script>
+</head>
+
+<body>
+    <a-scene>
+        <a-sky color="lightblue"></a-sky>
+        <a-plane rotation="-90 0 0" width="40" height="40" material="src: grid.svg; repeat: 40 40" walkable></a-plane>
+        <a-entity id="avatar" gltf-model="robot.glb" position="0 0 0" scale="0.3 0.3 0.3" avatar="
+                view:third;
+                avatarDirection:180;
+                walk: Robot_Walking;
+                idle: Robot_Wave;
+                cameraFollow:false;
+                moveSpeed: 1;
+            "></a-entity>
+
+        <a-entity id="monster" gltf-model="monster.glb" position="0 0 -4" scale="0.5 0.5 0.5"
+            avatar-motion="clip: Flying_Idle;" solid></a-entity>
+    </a-scene>
+
+    <script>
+        const avatar = document.getElementById("avatar");
+        const monster = document.getElementById("monster");
+
+        let dead = false;
+
+        function checkMonster() {
+            if (dead === false && isNear(avatar, monster, 1.3)) {
+                dead = true;
+
+                avatar.setAttribute("avatar", "enabled", false);
+
+                avatar.setAttribute(
+                    "avatar-motion",
+                    "clip: Robot_Death;loop: once; clampWhenFinished: true;");
+
+                const deathSound = new Audio("death.mp3");
+                deathSound.play();
+            }
+        }
+
+        setInterval(checkMonster, 100);
+
+        let monsterX = 0;
+        let direction = 1;
+
+        function moveMonster() {
+            monsterX = monsterX + (0.02 * direction);
+
+            monster.setAttribute("position", {
+                x: monsterX,
+                y: 0,
+                z: -4
+            })
+
+            if (monsterX >= 4) {
+                monsterX = 4;
+                direction = -1;
+            }
+            if (monsterX <= -4) {
+                monsterX = -4;
+                direction = 1;
+            }
+        }
+
+        setInterval(moveMonster, 20);
+
+    </script>
+</body>
+
+</html>
