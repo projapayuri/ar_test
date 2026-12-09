@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>練習7：キツネが仲間になる</title>
+    <title>Document</title>
     <link rel="icon" href="data:,">
     <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.5.0/vr-kit.js"></script>
@@ -13,8 +13,7 @@
 <body>
     <a-scene>
         <a-sky color="lightblue"></a-sky>
-        <a-entity id="map" gltf-model="sabaku.glb" position="0 0 0" scale="0.1 0.1 0.1" walkable>
-        </a-entity>
+        <a-plane id="map" rotation="-90 0 0" width="40" height="40" material="src: grid.svg; repeat: 40 40" walkable></a-plane>
         <a-entity id="avatar" gltf-model="robot.glb" position="0 0 -3" scale="0.3 0.3 0.3" avatar="
                 view:third;
                 avatarDirection:180;
