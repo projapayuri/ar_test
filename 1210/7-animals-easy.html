@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>練習7：キツネが仲間になる</title>
+    <link rel="icon" href="data:,">
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.5.0/vr-kit.js"></script>
+</head>
+
+<body>
+    <a-scene>
+        <a-sky color="lightblue"></a-sky>
+        <a-entity id="map" gltf-model="sabaku.glb" position="0 0 0" scale="0.1 0.1 0.1" walkable>
+        </a-entity>
+        <a-entity id="avatar" gltf-model="robot.glb" position="0 0 -3" scale="0.3 0.3 0.3" avatar="
+                view:third;
+                avatarDirection:180;
+                walk: Robot_Walking;
+                idle: Robot_Wave;
+                cameraFollow:false;
+                cameraOffset: 0.6 3 6;
+                moveSpeed: 1;
+            "></a-entity>
+        <a-entity id="fox" gltf-model="fox.glb" position="-4 0 -6" scale="0.25 0.25 0.25" ground="#map"
+            avatar-motion="target: #fox; walk: Gallop; idle: Idle;"></a-entity>
+    </a-scene>
+
+    <script>
+        const avatar = document.getElementById("avatar");
+        const fox = document.getElementById("fox");
+
+        let friend = false;
+        let foxX = -4;
+        let foxZ = -6;
+
+        function checkFox() {
+            // 一度3m以内に近づいたら、仲間になったことを覚える。
+            if (isNear(avatar, fox, 3)) {
+                friend = true;
+            }
+
+            // 仲間ならついてくる。1.8mまで近づいたら止まる。
+            if (friend === true && isNear(avatar, fox, 1.8) === false) {
+                const position = getPosition(avatar);
+                if (position === null) return;
+
+                if (foxX < position.x) foxX = foxX + 0.06;
+                if (foxX > position.x) foxX = foxX - 0.06;
+                if (foxZ < position.z) foxZ = foxZ + 0.06;
+                if (foxZ > position.z) foxZ = foxZ - 0.06;
+
+                fox.setAttribute("position", { x: foxX, y: 0, z: foxZ });
+                fox.object3D.lookAt(position.x, position.y, position.z);
+            }
+        }
+
+        setInterval(checkFox, 20);
+    </script>
+</body>
+
+</html>
